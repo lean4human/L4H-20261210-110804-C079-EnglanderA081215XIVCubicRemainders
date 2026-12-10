@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n>2$",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.$$",
+      "id": "quotient-definition",
+      "lean_fragment": "def englanderA081215Numerator (n : ℕ) : ℤ :=\n  (n : ℤ) ^ (n + 1) + (-1 : ℤ) ^ n\n\n/-- The integer quotient defining OEIS A081215. -/\ndef englanderA081215 (n : ℕ) : ℤ :=\n  englanderA081215Numerator n / ((n : ℤ) + 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The quotient is exact, meaning $(n+1)^2a(n)=n^{n+1}+(-1)^n$.",
+      "id": "quotient-exactness",
+      "lean_fragment": "((n : ℤ) + 1) ^ 2 * englanderA081215 n = englanderA081215Numerator n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r(n)$ be the least nonnegative remainder of $a(n)$ modulo $n^3-1$.",
+      "id": "least-remainder",
+      "lean_fragment": "englanderA081215 n % ((n : ℤ) ^ 3 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The least nonnegative remainder lies in $[0,n^3-1)$.",
+      "id": "remainder-range",
+      "lean_fragment": "englanderA081215 n % ((n : ℤ) ^ 3 - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Englander's conjecture gives the following six formulas.\n\n$$\n2r(n)=\\begin{cases}",
+      "id": "doubled-equality",
+      "lean_fragment": "2 * (englanderA081215 n % ((n : ℤ) ^ 3 - 1)) = englanderA081215TwiceRemainder n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^3+n^2-n, & n\\equiv 0\\pmod 6,\\\\",
+      "id": "branch-0",
+      "lean_fragment": "| 0 => z ^ 3 + z ^ 2 - z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^3-2n^2+2n-1, & n\\equiv 1\\pmod 6,\\\\",
+      "id": "branch-1",
+      "lean_fragment": "| 1 => z ^ 3 - 2 * z ^ 2 + 2 * z - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^3+3n^2-n-2, & n\\equiv 2\\pmod 6,\\\\",
+      "id": "branch-2",
+      "lean_fragment": "| 2 => z ^ 3 + 3 * z ^ 2 - z - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^3-2n^2+1, & n\\equiv 3\\pmod 6,\\\\",
+      "id": "branch-3",
+      "lean_fragment": "| 3 => z ^ 3 - 2 * z ^ 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^3+n^2+n-2, & n\\equiv 4\\pmod 6,\\\\",
+      "id": "branch-4",
+      "lean_fragment": "| 4 => z ^ 3 + z ^ 2 + z - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n^3-1, & n\\equiv 5\\pmod 6.",
+      "id": "branch-5",
+      "lean_fragment": "| _ => z ^ 3 - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-714ee1dc7d80aa584b81e4d6e26be202b22e05f9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition represents the full domain and six branches with integer arithmetic. Its two conjuncts establish exactness of the sequence quotient and the doubled least-remainder formula.",
+      "credit": "Mathew Englander stated Conjecture XIV and both forms of the six polynomials in the 19 October 2020 manuscript. The fixed TrureTuring declaration supplies the subsequent formal proof.",
+      "motivation": "In Englander’s Conjecture XIV, the index modulo six determines which cubic polynomial gives twice the least remainder of the OEIS A081215 quotient modulo n cubed minus one.",
+      "statement": "For every integer $n>2$, let $a(n)$ be the exact integer quotient defining OEIS A081215.\n\n$$a(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.$$\n\nLet $r(n)$ be the least nonnegative remainder of $a(n)$ modulo $n^3-1$. Englander's conjecture gives the following six formulas.\n\n$$\n2r(n)=\\begin{cases}\nn^3+n^2-n, & n\\equiv 0\\pmod 6,\\\\\nn^3-2n^2+2n-1, & n\\equiv 1\\pmod 6,\\\\\nn^3+3n^2-n-2, & n\\equiv 2\\pmod 6,\\\\\nn^3-2n^2+1, & n\\equiv 3\\pmod 6,\\\\\nn^3+n^2+n-2, & n\\equiv 4\\pmod 6,\\\\\nn^3-1, & n\\equiv 5\\pmod 6.\n\\end{cases}\n$$",
+      "title": "Englander's Conjecture XIV on cubic remainders of OEIS A081215"
+    },
+    "zh": {
+      "contribution": "冻结命题用整数运算表达完整定义域和六个分支。两个合取项分别证明数列项的整除性和二倍最小非负余数公式。",
+      "credit": "Mathew Englander 在 2020 年 10 月 19 日的文稿中提出猜想 XIV，并列出六个多项式的两种写法。后续形式化证明引用固定的 TrureTuring 声明。",
+      "motivation": "Englander 的猜想 XIV 按下标模六分支，用三次多项式给出 OEIS A081215 的整商对 n 的三次幂减一取模所得最小非负余数的二倍。",
+      "statement": "对每个整数 $n>2$，令 $a(n)$ 为 OEIS A081215 定义的整数商。\n\n$$a(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.$$\n\n令 $r(n)$ 为 $a(n)$ 模 $n^3-1$ 的最小非负余数。Englander 猜想给出如下六个公式。\n\n$$\n2r(n)=\\begin{cases}\nn^3+n^2-n, & n\\equiv 0\\pmod 6,\\\\\nn^3-2n^2+2n-1, & n\\equiv 1\\pmod 6,\\\\\nn^3+3n^2-n-2, & n\\equiv 2\\pmod 6,\\\\\nn^3-2n^2+1, & n\\equiv 3\\pmod 6,\\\\\nn^3+n^2+n-2, & n\\equiv 4\\pmod 6,\\\\\nn^3-1, & n\\equiv 5\\pmod 6.\n\\end{cases}\n$$",
+      "title": "Englander 关于 OEIS A081215 三次模余数的猜想 XIV"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110804-C079-EnglanderA081215XIVCubicRemainders",
+  "review_scope": {
+    "boundary_cases": "The bound admits n=3 and excludes n=0,1,2. At every admitted index the denominator is nonzero and the modulus positive. The wildcard in the selector is class five since the selector is less than six.",
+    "correspondence": {
+      "conclusion": "The target establishes the defining exact-quotient identity and the equality of twice the actual least remainder with the printed polynomial in each of the six congruence classes.",
+      "correspondence": "The first conjunct preserves the integrality implicit in the rational expression on PDF p. 1 and its binomial expansion on p. 6. Twice the printed value equals the selected integer polynomial, so equality in the integers preserves the original residue statement.",
+      "definitions": "The sequence quotient uses integer bases with natural exponents, and the least nonnegative remainder is integer Euclidean remainder modulo n cubed minus one.",
+      "hypotheses": "The sole restriction on the integer index is n greater than two. Natural indices under this restriction describe exactly the same domain.",
+      "reviewer": "site-review-C7OO_Q66ooNnkE_-Fnl3VozSfgK3hRgBzZFpid6gv-0",
+      "scope": "The two displays on p. 63 are parametrizations of the same XIV assertion. The related conjectures XIII’s later recurrence, XV–XXII and the separately stated branches of XVII have their own source coordinates.",
+      "source_statement": "Mathew Englander, Comments on OEIS A081215, 19 October 2020, physical PDF p. 63, Conjecture XIV and both displays. The same claim is summarized on pp. 3–4. The sequence is defined on p. 1."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses integer division and Euclidean remainder. The exactness equation is a proof obligation. The fixed TrureTuring module supplies a later proof reference.",
+    "domains": "The index and mod-six selector use natural arithmetic. The numerator, denominator, quotient, modulus, remainder and branch polynomials use integer arithmetic.",
+    "nonvacuity": "Indices 6, 7, 8, 3, 4 and 5 are admitted witnesses for classes zero through five respectively. The formula therefore has an instance in every branch on its stated domain.",
+    "preparer": "site-publication-714ee1dc7d80aa584b81e4d6e26be202b22e05f9",
+    "reviewer": "site-review-C7OO_Q66ooNnkE_-Fnl3VozSfgK3hRgBzZFpid6gv-0",
+    "source_sha256": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b",
+    "target_digest": "b73db06c00851bc76fbc714751ed0025f61307391aab40b5a320a9cb17576117"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mathew Englander"
+    ],
+    "locator": "Conjecture XIV, PDF p. 63, both six-branch formulas. The definition of a(n) is on PDF p. 1.",
+    "path": "README.md",
+    "prior_credit": "Mathew Englander posed Conjecture XIV and gave both forms of its six polynomials.",
+    "revision": "714ee1dc7d80aa584b81e4d6e26be202b22e05f9",
+    "sha256": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b"
+  },
+  "source_digest": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b",
+  "sources": {
+    "README.md": {
+      "sha256": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The numerator in the definition of OEIS A081215. -/\ndef englanderA081215Numerator (n : ℕ) : ℤ :=\n  (n : ℤ) ^ (n + 1) + (-1 : ℤ) ^ n\n\n/-- The integer quotient defining OEIS A081215. -/\ndef englanderA081215 (n : ℕ) : ℤ :=\n  englanderA081215Numerator n / ((n : ℤ) + 1) ^ 2\n\n/-- Twice the prescribed least remainder for each residue class modulo six. -/\ndef englanderA081215TwiceRemainder (n : ℕ) : ℤ :=\n  let z : ℤ := n\n  match n % 6 with\n  | 0 => z ^ 3 + z ^ 2 - z\n  | 1 => z ^ 3 - 2 * z ^ 2 + 2 * z - 1\n  | 2 => z ^ 3 + 3 * z ^ 2 - z - 2\n  | 3 => z ^ 3 - 2 * z ^ 2 + 1\n  | 4 => z ^ 3 + z ^ 2 + z - 2\n  | _ => z ^ 3 - 1\n\n/-- Conjecture XIV, using twice the least remainder and recording quotient exactness. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n →\n    ((n : ℤ) + 1) ^ 2 * englanderA081215 n = englanderA081215Numerator n ∧\n    2 * (englanderA081215 n % ((n : ℤ) ^ 3 - 1)) = englanderA081215TwiceRemainder n\n",
+    "state": "preparing",
+    "target_digest": "b73db06c00851bc76fbc714751ed0025f61307391aab40b5a320a9cb17576117"
+  },
+  "target_id": "proposition"
+}
