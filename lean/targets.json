@@ -24,6 +24,30 @@
           "value": "由下标及其模六的剩余类，即可用六个三次多项式之一确定最小非负余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound admits n=3 and excludes n=0,1,2. At every admitted index the denominator is nonzero and the modulus positive. The wildcard in the selector is class five since the selector is less than six.",
+        "correspondence": {
+          "conclusion": "The target establishes the defining exact-quotient identity and the equality of twice the actual least remainder with the printed polynomial in each of the six congruence classes.",
+          "correspondence": "The first conjunct preserves the integrality implicit in the rational expression on PDF p. 1 and its binomial expansion on p. 6. Twice the printed value equals the selected integer polynomial, so equality in the integers preserves the original residue statement.",
+          "definitions": "The sequence quotient uses integer bases with natural exponents, and the least nonnegative remainder is integer Euclidean remainder modulo n cubed minus one.",
+          "hypotheses": "The sole restriction on the integer index is n greater than two. Natural indices under this restriction describe exactly the same domain.",
+          "reviewer": "site-review-C7OO_Q66ooNnkE_-Fnl3VozSfgK3hRgBzZFpid6gv-0",
+          "scope": "The two displays on p. 63 are parametrizations of the same XIV assertion. The related conjectures XIII’s later recurrence, XV–XXII and the separately stated branches of XVII have their own source coordinates.",
+          "source_statement": "Mathew Englander, Comments on OEIS A081215, 19 October 2020, physical PDF p. 63, Conjecture XIV and both displays. The same claim is summarized on pp. 3–4. The sequence is defined on p. 1."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses integer division and Euclidean remainder. The exactness equation is a proof obligation. The fixed TrureTuring module supplies a later proof reference.",
+        "domains": "The index and mod-six selector use natural arithmetic. The numerator, denominator, quotient, modulus, remainder and branch polynomials use integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "fa70eb78223c3b275f80bc9e231c2b5133ee2a7159e81aed7072f8b90bf737b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bed188769a4c82b88a9029d4116c265fa14dffe57dd7450164f0021446d6723"
+        },
+        "nonvacuity": "Indices 6, 7, 8, 3, 4 and 5 are admitted witnesses for classes zero through five respectively. The formula therefore has an instance in every branch on its stated domain.",
+        "preparer": "site-publication-714ee1dc7d80aa584b81e4d6e26be202b22e05f9",
+        "reviewer": "site-review-C7OO_Q66ooNnkE_-Fnl3VozSfgK3hRgBzZFpid6gv-0",
+        "source_sha256": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b",
+        "target_digest": "b73db06c00851bc76fbc714751ed0025f61307391aab40b5a320a9cb17576117"
+      },
       "source": {
         "authors": [
           "Mathew Englander"
@@ -34,7 +58,7 @@
         "revision": "714ee1dc7d80aa584b81e4d6e26be202b22e05f9",
         "sha256": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b73db06c00851bc76fbc714751ed0025f61307391aab40b5a320a9cb17576117"
     }
   }
