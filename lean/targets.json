@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110804-C079-EnglanderA081215XIVCubicRemainders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n>2$, let $a(n)$ be the exact integer quotient defining OEIS A081215.\n\n$$a(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.$$\n\nLet $r(n)$ be the least nonnegative remainder of $a(n)$ modulo $n^3-1$. Englander's conjecture gives the following six formulas.\n\n$$\n2r(n)=\\begin{cases}\nn^3+n^2-n, & n\\equiv 0\\pmod 6,\\\\\nn^3-2n^2+2n-1, & n\\equiv 1\\pmod 6,\\\\\nn^3+3n^2-n-2, & n\\equiv 2\\pmod 6,\\\\\nn^3-2n^2+1, & n\\equiv 3\\pmod 6,\\\\\nn^3+n^2+n-2, & n\\equiv 4\\pmod 6,\\\\\nn^3-1, & n\\equiv 5\\pmod 6.\n\\end{cases}\n$$",
+          "title": "Englander's Conjecture XIV on cubic remainders of OEIS A081215",
+          "value": "The six cubic polynomials determine the least remainder from the index and its class modulo six."
+        },
+        "zh": {
+          "statement": "对每个整数 $n>2$，令 $a(n)$ 为 OEIS A081215 定义的整数商。\n\n$$a(n)=\\frac{n^{n+1}+(-1)^n}{(n+1)^2}.$$\n\n令 $r(n)$ 为 $a(n)$ 模 $n^3-1$ 的最小非负余数。Englander 猜想给出如下六个公式。\n\n$$\n2r(n)=\\begin{cases}\nn^3+n^2-n, & n\\equiv 0\\pmod 6,\\\\\nn^3-2n^2+2n-1, & n\\equiv 1\\pmod 6,\\\\\nn^3+3n^2-n-2, & n\\equiv 2\\pmod 6,\\\\\nn^3-2n^2+1, & n\\equiv 3\\pmod 6,\\\\\nn^3+n^2+n-2, & n\\equiv 4\\pmod 6,\\\\\nn^3-1, & n\\equiv 5\\pmod 6.\n\\end{cases}\n$$",
+          "title": "Englander 关于 OEIS A081215 三次模余数的猜想 XIV",
+          "value": "由下标及其模六的剩余类，即可用六个三次多项式之一确定最小非负余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mathew Englander"
+        ],
+        "locator": "Conjecture XIV, PDF p. 63, both six-branch formulas. The definition of a(n) is on PDF p. 1.",
+        "path": "README.md",
+        "prior_credit": "Mathew Englander posed Conjecture XIV and gave both forms of its six polynomials.",
+        "revision": "714ee1dc7d80aa584b81e4d6e26be202b22e05f9",
+        "sha256": "316467d5f92a5f8ebcf2c64e45ecd7bca1b609131726b6c5682f0468d0fdc09b"
+      },
+      "state": "preparing",
+      "target_digest": "b73db06c00851bc76fbc714751ed0025f61307391aab40b5a320a9cb17576117"
+    }
+  }
 }
